@@ -397,6 +397,10 @@ func TestFixUnEscapedQuotes(t *testing.T) {
 			want:  `application/rtf; charset=iso-8859-1; name="\"V047411.rtf\".rtf"`,
 		},
 		{
+			input: `text/plain; name="unterminated; charset=utf-8`,
+			want:  `text/plain; name=""`,
+		},
+		{
 			input: `application/octet-stream; param1="`,
 			want:  `application/octet-stream; param1=""`,
 		},
